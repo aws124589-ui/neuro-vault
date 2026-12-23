@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "description": "A local-first knowledge graph: see how your notes relate, trace every source, and use local or online AI.",
-  "version": "0.9.254",
+  "version": "0.9.255",
   "type": "module",
   "scripts": {
     "e2e:build": "node scripts/e2e/build.mjs",

@@ -64,9 +64,9 @@ Actions: set:env
 1. **Export a backup first** ("More → Export") in case you want it back later
 2. Uninstall the app (Windows "Settings → Apps"). If you installed with setup.exe, the uninstaller has a "Delete the application data" checkbox that also deletes the two folders below
 3. If you didn't tick it, delete these two folders yourself (paste them into File Explorer's address bar to open them):
-   - `%APPDATA%\io.github.aws124589-ui.RR`: the vault (`vault`: all tabs, nodes, chat history, attachment paths, personal knowledge base and the automatic backups made before imports), settings and token usage
-   - `%LOCALAPPDATA%\io.github.aws124589-ui.RR`: screen cache and temporary files
-4. **API keys** for online AI services are stored in Windows Credential Manager, not in those folders: open "Control Panel → Credential Manager → Windows Credentials" and remove the entries whose name contains `io.github.aws124589-ui.RR` (or delete the keys in "Settings → AI model" before uninstalling)
+   - `%APPDATA%\io.github.aws124589-ui.neurovault`: the vault (`vault`: all tabs, nodes, chat history, attachment paths, personal knowledge base and the automatic backups made before imports), settings and token usage
+   - `%LOCALAPPDATA%\io.github.aws124589-ui.neurovault`: screen cache and temporary files
+4. **API keys** for online AI services are stored in Windows Credential Manager, not in those folders: open "Control Panel → Credential Manager → Windows Credentials" and remove the entries whose name contains `io.github.aws124589-ui.neurovault` (or delete the keys in "Settings → AI model" before uninstalling)
 
 Not deleted: the original files of attachments (attachments only record the path; the files stay where they are), folders synced into the personal knowledge base, backup files you exported, and Ollama / LM Studio with their downloaded models (they are separate programs).
 

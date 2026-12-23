@@ -8,7 +8,7 @@
 
 **[Download for Windows](https://github.com/aws124589-ui/neuro-vault/releases/latest)** · **[User guide](docs/guide.md)** · **[Video, 3.5 min](docs/media/demo.mp4)** · **[Build from source](#build-from-source)**
 
-> **Status: 0.9.254, pre-1.0.** Windows only for now. Export a backup regularly while the project is still moving.
+> **Status: 0.9.255, pre-1.0.** Windows only for now. Export a backup regularly while the project is still moving.
 
 ## What it does
 
@@ -69,8 +69,8 @@ I built it with [Claude Code](https://claude.com/claude-code). I had the ideas a
 
 - **Do I need a glowing knowledge graph?** No. A text file works fine. It just doesn't glow.
 - **Why is it full of cake?** Every demo needs sample data, and cake beats quarterly reports.
-- **What does 0.9.254 mean?** `0` means not officially finished, `9` means nearly, and `254` counts the changes so far, including the ones in the private repo. No deeper meaning was found.
-- **Is there a roadmap?** There's a mood.
+- **What does 0.9.255 mean?** `0` means not officially finished, `9` means nearly, and `255` counts the changes so far, including the ones in the private repo. No deeper meaning was found.
+- **Is there a roadmap?** There's a mood. I work on it when I feel like it.
 - **Will you maintain it?** Maybe. This is a hobby, so issues may go unanswered. Ideas and discussion are welcome, and so are forks.
 
 ## Privacy
@@ -109,7 +109,7 @@ npm run release
 
 The installer is written to `src-tauri/target/release/bundle/nsis/`. It is not code-signed, so Windows SmartScreen may show a warning.
 
-> The development build and the installed app share the same vault, in `%APPDATA%\io.github.aws124589-ui.RR`. Back up before you experiment.
+> The development build and the installed app share the same vault, in `%APPDATA%\io.github.aws124589-ui.neurovault`. Back up before you experiment.
 
 ## Set up AI
 

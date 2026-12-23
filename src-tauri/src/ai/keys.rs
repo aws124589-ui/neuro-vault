@@ -4,7 +4,7 @@
 use crate::store::{Error, Result};
 
 /// 認證管理員裡的服務名稱（和程式識別碼相同）。
-const SERVICE: &str = "io.github.aws124589-ui.RR";
+const SERVICE: &str = "io.github.aws124589-ui.neurovault";
 
 fn entry(name: &str) -> Result<keyring::Entry> {
     if name.trim().is_empty() {

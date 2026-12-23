@@ -19,7 +19,7 @@
 - **前端**：Vite＋TypeScript，沒有 UI 框架。`src/ui/shell.ts` 寫死整個畫面的 HTML 骨架，各 `ui/*.ts` 用 `$("id")` 接手自己的區塊。
 - **後端**：Tauri 2＋Rust。資料庫、加密、檔案、AI 請求、用量統計都在 Rust。
 - **兩個唯一入口**（開發原則 2）：前端讀寫資料只經過 `src/data/api.ts`；呼叫 AI 只經過 `src/ai/client.ts`（真正發請求的是 Rust 的 `src-tauri/src/ai/`）。
-- **資料位置**（Windows）：`%APPDATA%\io.github.aws124589-ui.RR\`
+- **資料位置**（Windows）：`%APPDATA%\io.github.aws124589-ui.neurovault\`
   - `vault\vault.db`：知識庫（SQLite）；`vault\files\`：複製進知識庫的檔案（還沒實作）
   - `settings.json`：介面設定（不屬於知識，不進備份）
   - `usage.json`：AI 用量統計

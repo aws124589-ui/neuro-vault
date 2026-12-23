@@ -1,6 +1,6 @@
 [package]
 name = "neurovault"
-version = "0.9.254"
+version = "0.9.255"
 description = "NEURO//VAULT, a local-first personal knowledge graph"
 authors = ["aws124589"]
 edition = "2021"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "NEURO⫽VAULT",
-  "version": "0.9.254",
-  "identifier": "io.github.aws124589-ui.RR",
+  "version": "0.9.255",
+  "identifier": "io.github.aws124589-ui.neurovault",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",

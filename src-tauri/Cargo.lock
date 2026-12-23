@@ -2276,7 +2276,7 @@ dependencies = [
 
 [[package]]
 name = "neurovault"
-version = "0.9.254"
+version = "0.9.255"
 dependencies = [
  "aes-gcm",
  "argon2",
