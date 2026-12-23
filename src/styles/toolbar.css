@@ -1,0 +1,167 @@
+/* 底部工具列、模式按鈕、模式提示列 */
+.toolbar {
+  position: fixed; left: 26px; bottom: 26px; z-index: 5;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  max-width: calc(100% - 52px);
+}
+body.panel-open .toolbar { max-width: calc(100% - var(--panel-w) - 52px); }
+.tbtn {
+  font-family: var(--font-mono);
+  font-size: 12.5px; letter-spacing: 0.02em;
+  color: var(--ink2);
+  background: rgba(var(--panel-rgb), 0.85);
+  border: 1px solid rgba(var(--cy-rgb), 0.35);
+  padding: 10px;
+  cursor: pointer;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+}
+.tbtn:hover { background: rgba(var(--cy-rgb), 0.1); color: var(--hi); border-color: var(--cy); filter: drop-shadow(0 0 8px rgba(var(--cy-rgb), 0.35)); }
+.tbtn:active { transform: translateY(1px); }
+.tbtn.primary { border-color: rgba(var(--gn-rgb), 0.55); color: var(--gn-pale); }
+.tbtn.primary:hover { background: rgba(var(--gn-rgb), 0.1); border-color: var(--gn); filter: drop-shadow(0 0 8px rgba(var(--gn-rgb), 0.4)); }
+#btnSettings.on { color: var(--hi); border-color: var(--cy); background: rgba(var(--cy-rgb), 0.12); }
+.tbtn .lb { margin-left: 4px; }
+/* 收合按鈕（AI 助手右邊）：收合時只留設定、AI 助手與這個按鈕 */
+.tbtn.tb-fold { padding-left: 6px; padding-right: 6px; min-width: 22px; font-size: 14px; line-height: 1; color: var(--dim); }
+body.tb-folded .toolbar > :not(#btnSettings):not(#btnAssist):not(#btnFold) { display: none; }
+@media (max-width: 1480px) {
+  body.panel-open .toolbar .lb { display: none; }
+  /* 面板打開時畫布比較窄：按鈕左右留白縮小，工具列才放得下一排 */
+  body.panel-open .toolbar .tbtn { padding-left: 7px; padding-right: 7px; }
+}
+
+/* 黏在一起的按鈕組：模式按鈕、搜尋／問答／對話／總覽 */
+.modes, .tgroup { display: flex; }
+.modes .tbtn, .tgroup .tbtn { clip-path: none; margin-left: -1px; }
+.modes .tbtn:first-child, .tgroup .tbtn:first-child { clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px); margin-left: 0; }
+.modes .tbtn:last-child, .tgroup .tbtn:last-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); }
+.tgroup .tbtn:hover { position: relative; z-index: 1; }
+.tgroup .tbtn.open { color: var(--hi); background: rgba(var(--cy-rgb), 0.14); border-color: var(--cy); position: relative; z-index: 1; }
+.tbtn.mode.on { color: var(--hi); background: rgba(var(--cy-rgb), 0.16); border-color: var(--cy); position: relative; z-index: 1; }
+.tbtn.mode[data-mode="edit"].on { background: rgba(var(--gn-rgb), 0.14); border-color: var(--gn); }
+.tbtn.mode[data-mode="link"].on { background: rgba(var(--mg-rgb), 0.16); border-color: var(--mg); }
+.tbtn.mode[data-mode="activate"].on { background: rgba(var(--vi-rgb), 0.18); border-color: var(--vi); }
+
+#modeBar {
+  position: fixed; left: 50%; top: 140px; z-index: 5;
+  transform: translate(-50%, -8px);
+  font-family: var(--font-mono);
+  font-size: 12px; letter-spacing: 0.12em;
+  padding: 8px 16px;
+  background: rgba(var(--panel-rgb), 0.9);
+  border: 1px solid var(--cy); color: var(--hi);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s, left 0.5s cubic-bezier(0.22, 1, 0.3, 1);
+  white-space: nowrap;
+}
+#modeBar.show { opacity: 1; transform: translate(-50%, 0); }
+#modeBar.edit { border-color: var(--gn); color: #c9ffe6; }
+#modeBar.link { border-color: var(--mg); color: var(--mg-pale); }
+#modeBar.activate { border-color: var(--vi); color: var(--vi-pale); }
+body.activating #net.over-node { cursor: cell; }
+body.panel-open #modeBar { left: calc((100% - var(--panel-w)) / 2); }
+
+/* 多選的批量工具列（src/ui/pick-bar.ts）：右鍵框選後出現在上方；模式提示列也在時往下讓開 */
+#pickBar {
+  position: fixed; left: 50%; top: 140px; z-index: 6;
+  transform: translateX(-50%);
+  display: none; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100vw - 60px);
+  padding: 6px 10px;
+  font-family: var(--font-mono); font-size: 12px;
+  background: rgba(var(--panel-rgb), 0.94);
+  border: 1px solid var(--pick); box-shadow: 0 0 12px rgba(var(--pick-rgb), 0.25); color: var(--hi);
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.3, 1), top 0.25s;
+}
+#pickBar.show { display: flex; }
+#modeBar.show ~ #pickBar { top: 184px; }
+body.panel-open #pickBar { left: calc((100% - var(--panel-w)) / 2); max-width: calc(100vw - var(--panel-w) - 60px); }
+body.tab-locked #pickBar, body:has(#ovDlg.show) #pickBar { display: none; }
+#net.placing, #net.placing.over-node { cursor: crosshair; }
+
+/* 篩選（src/ui/filter-box.ts）：貼著工具列的「篩選」按鈕往上開 */
+.tbtn.on#btnFilter { color: var(--hi); border-color: var(--cy); background: rgba(var(--cy-rgb), 0.14); }
+body.tab-locked #btnFilter { pointer-events: none; opacity: 0.3; }
+#filterBox {
+  position: fixed; z-index: 30; display: none; flex-direction: column;
+  width: min(520px, calc(100vw - 16px)); max-height: calc(100vh - 140px);
+  font-size: 12px; color: var(--dim);
+  background: rgba(var(--panel-rgb), 0.97); border: 1px solid var(--cy);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+#filterBox.show { display: flex; }
+.flt-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: var(--hi); font-weight: 600; }
+.flt-body { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 2px 12px 10px; overflow-y: auto; }
+.flt-body label, .flt-hues { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.flt-wide { flex-basis: 100%; }
+.flt-body label.flt-wide input[type="text"] { flex: 1; }
+.flt-body select, .flt-body input { font: inherit; font-size: 12px; padding: 3px 5px; color: var(--hi); background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(var(--cy-rgb), 0.3); outline: none; }
+.flt-body input[type="number"] { width: 60px; }
+.flt-body select:focus, .flt-body input:focus { border-color: var(--cy); }
+.flt-pre { font-style: normal; font-family: var(--font-mono); color: var(--ink2); }
+.flt-hues { flex-wrap: wrap; }
+.flt-hues button { font: inherit; font-size: 12px; padding: 2px 7px; cursor: pointer; color: var(--ink2); background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.25); }
+.flt-hues .flt-hue { width: 16px; height: 16px; padding: 0; background: var(--c); border-color: rgba(255, 255, 255, 0.25); }
+.flt-hues button.on { outline: 2px solid var(--cy); outline-offset: 1px; color: var(--hi); }
+.flt-foot { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid rgba(var(--cy-rgb), 0.15); }
+.flt-foot .sp { flex: 1; }
+#fltCount { color: var(--cy); }
+.flt-foot button { font: inherit; font-size: 12px; padding: 5px 10px; cursor: pointer; color: var(--ink2); background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.3); }
+.flt-foot button:hover:not(:disabled) { color: var(--hi); border-color: var(--cy); }
+.flt-foot button.primary { color: var(--hi); border-color: var(--cy); background: rgba(var(--cy-rgb), 0.14); }
+.flt-foot button:disabled { opacity: 0.35; cursor: default; }
+body.theme-light #filterBox { background: #fff; border-radius: 10px; border-color: #cfd8df; }
+body.theme-light .flt-body select, body.theme-light .flt-body input { color: #1d2a36; background: #fff; border-color: #d3dbe2; }
+
+/* 背包（src/ui/backpack.ts）：有東西時左上角出現按鈕，點開清單 */
+#bpBtn {
+  position: fixed; left: 26px; top: 140px; z-index: 6; display: none;
+  font-family: var(--font-mono); font-size: 13px; padding: 7px 12px; cursor: pointer;
+  color: var(--am-pale); background: rgba(var(--panel-rgb), 0.94); border: 1px solid rgba(var(--am-rgb), 0.6);
+}
+#bpBtn.show { display: block; }
+#bpBtn:hover { background: rgba(var(--am-rgb), 0.14); color: var(--hi); }
+#bpBox {
+  position: fixed; left: 26px; top: 182px; z-index: 7; display: none; flex-direction: column;
+  width: min(340px, calc(100vw - 52px)); max-height: calc(100vh - 300px);
+  font-size: 12.5px; color: var(--ink2);
+  background: rgba(var(--panel-rgb), 0.97); border: 1px solid rgba(var(--am-rgb), 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+#bpBox.show { display: flex; }
+body.tab-locked #bpBox, body:has(#ovDlg.show) #bpBtn, body:has(#ovDlg.show) #bpBox { display: none; }
+.bp-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; color: var(--am-pale); font-weight: 600; }
+.bp-note { padding: 0 10px 8px; color: var(--dim); font-size: 11.5px; line-height: 1.5; }
+.bp-list { overflow-y: auto; padding: 0 6px; }
+.bp-tab { padding: 6px 4px 3px; color: var(--dim); font-size: 11.5px; border-bottom: 1px solid rgba(var(--am-rgb), 0.18); }
+.bp-row { display: flex; align-items: center; gap: 6px; padding: 4px; }
+.bp-row:hover { background: rgba(var(--am-rgb), 0.08); }
+.bp-id { font-family: var(--font-mono); font-size: 11px; color: var(--dim); }
+.bp-tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hi); }
+.bp-mode, .bp-x, .bp-foot button { font: inherit; font-size: 11.5px; cursor: pointer; padding: 2px 7px; color: var(--ink2); background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.3); }
+.bp-mode.mv { color: var(--am-pale); border-color: rgba(var(--am-rgb), 0.6); }
+.bp-x { border-color: transparent; color: var(--dim); }
+.bp-x:hover { color: var(--rd-pale); }
+.bp-foot { display: flex; gap: 6px; padding: 8px 10px; }
+.bp-foot .primary { flex: 1; padding: 6px; color: var(--am-pale); border-color: rgba(var(--am-rgb), 0.6); }
+.bp-foot button:hover { color: var(--hi); border-color: var(--cy); }
+body.theme-light #bpBtn, body.theme-light #bpBox { background: #fff; border-radius: 8px; }
+#pickBar .pk-n { color: var(--pick); font-weight: 600; margin-right: 4px; white-space: nowrap; }
+#pickBar .pk-sws { display: flex; gap: 3px; }
+#pickBar .pk-sw { width: 16px; height: 16px; padding: 0; cursor: pointer; background: var(--c); border: 1px solid rgba(255, 255, 255, 0.25); }
+#pickBar .pk-sw:hover { outline: 2px solid var(--hi); outline-offset: 1px; }
+#pickBar button:not(.pk-sw) {
+  font: inherit; color: var(--ink2); cursor: pointer; white-space: nowrap;
+  padding: 4px 8px; background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.35);
+}
+#pickBar button:not(.pk-sw):hover { color: var(--hi); border-color: var(--cy); background: rgba(var(--cy-rgb), 0.1); }
+#pickBar .pk-del:hover { color: var(--rd-pale); border-color: var(--rd); background: rgba(var(--rd-rgb), 0.14); }
+#pickBar .pk-x { color: var(--dim); }
+
+.tbtn.armed { border-color: var(--rd); color: var(--rd-pale); background: rgba(var(--rd-rgb), 0.14); }
+
+/* 自訂按鈕 */
+.quick-bar { display: contents; }
+.qbtn.unset { color: rgba(168, 220, 236, 0.55); border-style: dashed; }
+.qbtn.unset:hover { color: var(--hi); }

@@ -1,0 +1,47 @@
+/*
+ * 程式碼語法高亮（ui/code-hl.ts）：highlight.js 輸出的 .hl-* 用 body[data-code-style] 的變數上色。
+ * 「跟隨主題」用主題色、沿用原本的程式碼底色；其他風格連底色、字色一起換（深色、淺色主題都一樣）。
+ * 新增一種風格：加一組變數（--hl-bg、--hl-fg 與各種記號的顏色），再到 CODE_STYLES 登記一筆。
+ */
+body[data-code-style="theme"] {
+  --hl-kw: var(--cy); --hl-str: var(--mint); --hl-com: var(--dim); --hl-num: var(--am);
+  --hl-fn: var(--hi); --hl-type: var(--vi); --hl-attr: var(--mg); --hl-meta: var(--dim);
+}
+body.theme-light[data-code-style="theme"] { --hl-kw: color-mix(in srgb, var(--cy) 70%, #000); --hl-str: color-mix(in srgb, var(--gn) 75%, #000); --hl-fn: #1d2a36; }
+body[data-code-style="monokai"] {
+  --hl-bg: #272822; --hl-fg: #f8f8f2; --hl-kw: #f92672; --hl-str: #e6db74; --hl-com: #75715e; --hl-num: #ae81ff;
+  --hl-fn: #a6e22e; --hl-type: #66d9ef; --hl-attr: #a6e22e; --hl-meta: #75715e;
+}
+body[data-code-style="dracula"] {
+  --hl-bg: #282a36; --hl-fg: #f8f8f2; --hl-kw: #ff79c6; --hl-str: #f1fa8c; --hl-com: #6272a4; --hl-num: #bd93f9;
+  --hl-fn: #50fa7b; --hl-type: #8be9fd; --hl-attr: #50fa7b; --hl-meta: #6272a4;
+}
+body[data-code-style="nord"] {
+  --hl-bg: #2e3440; --hl-fg: #d8dee9; --hl-kw: #81a1c1; --hl-str: #a3be8c; --hl-com: #616e88; --hl-num: #b48ead;
+  --hl-fn: #88c0d0; --hl-type: #8fbcbb; --hl-attr: #8fbcbb; --hl-meta: #5e81ac;
+}
+body[data-code-style="github"] {
+  --hl-bg: #f6f8fa; --hl-fg: #24292e; --hl-kw: #d73a49; --hl-str: #032f62; --hl-com: #6a737d; --hl-num: #005cc5;
+  --hl-fn: #6f42c1; --hl-type: #e36209; --hl-attr: #005cc5; --hl-meta: #6a737d;
+}
+
+/* 換底色的風格：程式碼區塊（對話）與程式碼節點（面板、筆記模式） */
+body:is([data-code-style="monokai"], [data-code-style="dracula"], [data-code-style="nord"], [data-code-style="github"]) :is(.ch-code, .bv-code) {
+  background: var(--hl-bg); border-color: rgba(127, 127, 127, 0.35);
+}
+body:is([data-code-style="monokai"], [data-code-style="dracula"], [data-code-style="nord"], [data-code-style="github"]) :is(.ch-code code, .bv-code) { color: var(--hl-fg); }
+body:is([data-code-style="monokai"], [data-code-style="dracula"], [data-code-style="nord"], [data-code-style="github"]) .bv-code { padding: 8px 10px; }
+body:is([data-code-style="monokai"], [data-code-style="dracula"], [data-code-style="nord"], [data-code-style="github"]) .ch-code-h { color: color-mix(in srgb, var(--hl-fg) 60%, transparent); }
+
+/* 記號 → 顏色（不上色時沒有變數，全部繼承字色） */
+.hl-keyword, .hl-selector-tag, .hl-literal, .hl-doctag { color: var(--hl-kw, inherit); }
+.hl-string, .hl-regexp, .hl-char, .hl-template-tag, .hl-addition { color: var(--hl-str, inherit); }
+.hl-comment, .hl-quote { color: var(--hl-com, inherit); font-style: italic; }
+.hl-number, .hl-symbol, .hl-bullet { color: var(--hl-num, inherit); }
+.hl-title, .hl-section, .hl-name { color: var(--hl-fn, inherit); }
+.hl-type, .hl-built_in, .hl-class, .hl-title.class_ { color: var(--hl-type, inherit); }
+.hl-attr, .hl-attribute, .hl-property, .hl-variable, .hl-template-variable, .hl-params, .hl-selector-class, .hl-selector-id { color: var(--hl-attr, inherit); }
+.hl-meta, .hl-tag, .hl-subst, .hl-deletion { color: var(--hl-meta, inherit); }
+.hl-emphasis { font-style: italic; }
+.hl-strong { font-weight: 700; }
+body[data-code-style="off"] .hl-comment { font-style: normal; }

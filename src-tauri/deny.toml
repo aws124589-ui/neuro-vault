@@ -1,0 +1,42 @@
+# cargo-deny 設定：把 CONTRIBUTING.md 的「Dependencies」變成自動檢查。
+# 執行：在 src-tauri/ 下 `cargo deny check licenses sources`（或專案根目錄 `npm run license:check`）
+# 不在 allow 清單上的授權一律失敗（GPL、AGPL、LGPL 都不在清單上）。真的要用 LGPL 的套件時，
+# 先確認是動態連結、義務能做到，再在 [licenses.exceptions] 針對那一個套件個別放行。
+
+[graph]
+# 目前只出 Windows 版；之後出其他平台時加上對應的 target
+targets = ["x86_64-pc-windows-msvc"]
+all-features = true
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+# 清單上的授權沒有用到時不提示（清單是規則，不是現況）
+unused-allowed-license = "allow"
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unlicense",
+  "CC0-1.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  # 只有修改該套件本身的檔案時才需要公開那些檔案
+  "MPL-2.0",
+]
+exceptions = []
+
+[sources]
+# 只接受 crates.io，不接受任意 git 來源
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+
+[licenses.private]
+# 本程式自己（publish = false）不檢查授權
+ignore = true

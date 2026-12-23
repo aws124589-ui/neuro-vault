@@ -1,0 +1,120 @@
+/* 基本設定、色彩變數與背景特效層。顏色一律用變數（主題可以改），不要寫死 */
+:root {
+  /* 主題顏色：預設是霓虹主題；實際的值由 src/theme/apply.ts 依設定的主題寫入（見 themes.ts 的 cssVars） */
+  --cy: #00e5ff;
+  --gn: #00ff9d;
+  --mg: #ff3ea5;
+  --am: #ffc14d;
+  --rd: #ff4d6a;
+  --vi: #b57bff;
+  --ink: #cfe3ea;
+  --dim: #5f7480;
+  --bg: #04070c;
+  --hi: #e6fcff;
+  --ink2: #a6e3ee;
+  --mint: #6effc7;
+  --gn-pale: #b3ffe2;
+  --rd-pale: #ffa6b5;
+  --am-pale: #ffdd9d;
+  --vi-pale: #e9d7ff;
+  --mg-pale: #ffd8ed;
+  --cy-rgb: 0, 229, 255;
+  --gn-rgb: 0, 255, 157;
+  --mg-rgb: 255, 62, 165;
+  --am-rgb: 255, 193, 77;
+  --rd-rgb: 255, 77, 106;
+  --vi-rgb: 181, 123, 255;
+  --ink-rgb: 207, 227, 234;
+  --dim-rgb: 95, 116, 128;
+  --bg-rgb: 4, 7, 12;
+  --panel-rgb: 4, 14, 19;
+  --mint-rgb: 110, 255, 199;
+  --hi-rgb: 230, 252, 255;
+  /* 右側面板：預設 440px，拖曳左邊緣可以加寬（畫布至少留 720px，上方的計數與標題才不會撞在一起） */
+  --panel-w: max(min(440px, 92vw), min(var(--dlg-panel), calc(100vw - 720px)));
+  /* 大視窗拖曳後的寬度（0 = 預設；見 ui/dlg-resize.ts） */
+  --dlg-panel: 0px;
+  --dlg-chat: 0px;
+  --dlg-overview: 0px;
+  --dlg-settings: 0px;
+  --dlg-kbm: 0px;
+  --dlg-tabmenu: 0px;
+  /* 中文使用系統字型：Noto Sans TC（有安裝時）或微軟正黑體 */
+  --font-cjk: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --font-mono: "Share Tech Mono", var(--font-cjk);
+  --font-display: "Orbitron", var(--font-cjk);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 800px at 70% 18%, rgba(var(--cy-rgb), 0.1), transparent 60%),
+    radial-gradient(1000px 700px at 18% 88%, rgba(var(--gn-rgb), 0.06), transparent 60%),
+    var(--bg);
+  font-family: var(--font-cjk);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(var(--cy-rgb), 0.3); color: var(--hi); }
+
+#sweep {
+  position: fixed; left: 50%; top: 50%;
+  width: 220vmax; height: 220vmax;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: conic-gradient(from 0deg at 50% 50%,
+    transparent 0deg, rgba(var(--cy-rgb), 0.05) 22deg, transparent 64deg,
+    transparent 180deg, rgba(var(--gn-rgb), 0.03) 200deg, transparent 240deg);
+  animation: spin 26s linear infinite;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+#net {
+  position: fixed; inset: 0; z-index: 1;
+  touch-action: none; user-select: none;
+  cursor: grab;
+}
+#net.panning { cursor: grabbing; }
+body.linking #net { cursor: crosshair; }
+
+.scanlines {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(to bottom,
+    rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+  opacity: 0.45;
+}
+.scanbar {
+  position: fixed; left: 0; right: 0; height: 150px; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(var(--cy-rgb), 0.05), transparent);
+  animation: scan 10s linear infinite;
+}
+@keyframes scan { 0% { top: -25%; } 100% { top: 115%; } }
+.vignette {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* 捲軸：所有會捲動的區塊統一用細捲軸，顏色跟著主題（不要再個別設定，也不要用 scrollbar-width，它會讓這些規則失效） */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-thumb { background: rgba(var(--cy-rgb), 0.28); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--cy-rgb), 0.55); }
+::-webkit-scrollbar-thumb:active { background-color: rgba(var(--cy-rgb), 0.75); }
+body.theme-light ::-webkit-scrollbar-thumb { background-color: rgba(var(--ink-rgb), 0.22); border-radius: 8px; }
+body.theme-light ::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--ink-rgb), 0.4); }
+
+@keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* 關閉視覺特效 */
+body.no-fx #sweep, body.no-fx .scanlines, body.no-fx .scanbar, body.no-fx .vignette { display: none; }
+body.no-fx .brand-mark, body.no-fx .stat b.ok, body.no-fx .empty-icon { animation: none; }
+body.no-fx * { text-shadow: none !important; filter: none !important; }
+
+/* 密碼欄的「顯示密碼」眼睛（WebView2 內建，預設是黑色）：深色主題上反白才看得到 */
+input[type="password"]::-ms-reveal { filter: invert(1); opacity: 0.7; cursor: pointer; }
+input[type="password"]::-ms-reveal:hover { opacity: 1; }
+body.theme-light input[type="password"]::-ms-reveal { filter: none; }

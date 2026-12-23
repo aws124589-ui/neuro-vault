@@ -1,0 +1,128 @@
+/* 頂部 HUD、空狀態、快捷鍵提示、訊息 */
+.hud {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px 26px;
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+.brand { display: flex; gap: 14px; align-items: center; }
+.brand-mark {
+  width: 46px; height: 46px; color: var(--cy);
+  display: grid; place-items: center;
+  border: 1px solid rgba(var(--cy-rgb), 0.5);
+  background: rgba(var(--cy-rgb), 0.06);
+  filter: drop-shadow(0 0 6px rgba(var(--cy-rgb), 0.5));
+  animation: markPulse 3.2s ease-in-out infinite;
+}
+@keyframes markPulse {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(var(--cy-rgb), 0.35)); }
+  50% { filter: drop-shadow(0 0 10px rgba(var(--cy-rgb), 0.8)); }
+}
+.brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900; font-size: 20px; letter-spacing: 0.18em;
+  color: var(--hi);
+  text-shadow: 0 0 14px rgba(var(--cy-rgb), 0.55);
+}
+.brand h1 em { font-style: normal; color: var(--cy); }
+.brand p {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.32em; color: var(--dim);
+}
+.stats {
+  display: flex; gap: 20px;
+  font-family: var(--font-mono);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.3, 1);
+}
+.stat { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.stat b { font-size: 16px; font-weight: 400; color: var(--cy); text-shadow: 0 0 10px rgba(var(--cy-rgb), 0.5); }
+.stat b.ok { color: var(--gn); text-shadow: 0 0 10px rgba(var(--gn-rgb), 0.6); animation: blink 2s ease-in-out infinite; }
+.stat span { font-size: 9px; letter-spacing: 0.25em; color: var(--dim); }
+body.panel-open .stats { transform: translateX(calc(var(--panel-w) * -1 - 40px)); }
+
+.empty {
+  position: fixed; left: 50%; top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 2; text-align: center; pointer-events: none;
+  visibility: hidden;
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.3, 1);
+}
+body.panel-open .empty { left: calc((100% - var(--panel-w)) / 2); }
+.empty-icon { font-size: 46px; color: rgba(var(--cy-rgb), 0.5); animation: blink 2.4s ease-in-out infinite; }
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: 0.3em;
+  color: rgba(200, 230, 240, 0.85); margin-top: 14px;
+}
+.empty-sub {
+  font-family: var(--font-mono);
+  font-size: 12px; letter-spacing: 0.15em;
+  color: var(--dim); margin-top: 10px;
+}
+
+.hint {
+  /* --hint-lift：工具列長到右下角時往上移（main.ts 量工具列的高度） */
+  position: fixed; right: 26px; bottom: calc(26px + var(--hint-lift, 0px)); z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 0.12em;
+  color: var(--dim); text-align: right; line-height: 2;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.hint b { color: #7fb9c9; font-weight: 400; }
+body.panel-open .hint { opacity: 0; }
+/* 收合：一行一行淡出（由上往下，收進按鈕），展開時由下往上一行一行出現 */
+.hint-lines > div { transition: opacity 0.22s ease, transform 0.22s ease; transition-delay: calc((6 - var(--i)) * 45ms); }
+body.hint-folded .hint-lines > div { opacity: 0; transform: translateY(8px); transition-delay: calc(var(--i) * 45ms); }
+.hint-fold {
+  display: inline-grid; place-items: center; width: 22px; height: 18px; margin-top: 2px; padding: 0;
+  pointer-events: auto; cursor: pointer; font: inherit; font-size: 12px; line-height: 1;
+  color: var(--dim); background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.25);
+}
+.hint-fold:hover { color: var(--hi); border-color: var(--cy); }
+body.panel-open .hint-fold { pointer-events: none; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 92px;
+  transform: translate(-50%, 16px);
+  z-index: 70;
+  font-family: var(--font-mono);
+  font-size: 12px; letter-spacing: 0.12em;
+  color: var(--hi);
+  background: rgba(var(--panel-rgb), 0.92);
+  border: 1px solid rgba(var(--cy-rgb), 0.5);
+  padding: 10px 18px;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s, left 0.5s cubic-bezier(0.22, 1, 0.3, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast::before { content: "▸ "; color: var(--cy); }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.panel-open #toast { left: calc((100% - var(--panel-w)) / 2); }
+
+@media (max-width: 760px) {
+  .stats .stat:nth-child(5), .stats .coord { display: none; }
+  .brand p { display: none; }
+  .hint { display: none; }
+  .brand h1 { font-size: 16px; }
+}
+
+/* 座標（小字） */
+.stat.coord { min-width: 128px; cursor: default; }
+.stat.coord b { font-size: 11.5px; letter-spacing: 0.04em; color: #8fd8ea; text-shadow: none; white-space: nowrap; }
+.stat.coord span { white-space: nowrap; }
+
+/* 英文介面：中文用的寬字距在英文會太長 */
+html[lang="en"] .brand p { letter-spacing: 0.14em; }
+html[lang="en"] #modeBar { letter-spacing: 0.02em; max-width: calc(100vw - 60px); white-space: normal; text-align: center; }
+
+/* 關閉 AI（settings.aiOff）：HUD 的標示（點了打開「設定 → AI 模型」），用到 AI 的入口藏起來 */
+#hudAiOff { display: none; cursor: pointer; pointer-events: auto; }
+#hudAiOff b { color: var(--am); }
+#hudAiOff span { color: var(--am); }
+body.ai-off #hudAiOff { display: flex; }
+body.ai-off #btnQa, body.ai-off #btnChat, body.ai-off #aiZone, body.ai-off #ovFill { display: none; }

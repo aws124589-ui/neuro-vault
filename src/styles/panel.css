@@ -1,0 +1,90 @@
+/* 右側面板與索引 */
+#panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 6;
+  width: var(--panel-w);
+  background: rgba(var(--panel-rgb), 0.93);
+  border-left: 1px solid rgba(var(--cy-rgb), 0.28);
+  box-shadow: -30px 0 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.3, 1);
+  display: flex; flex-direction: column;
+}
+#panel.collapsed { transform: translateX(calc(100% + 24px)); }
+.panel-inner {
+  position: relative;
+  display: flex; flex-direction: column; flex: 1; min-height: 0;
+  padding: 24px 22px 20px;
+}
+.corners { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* 放在面板外框（不隨內容捲動），角落固定在面板四角 */
+.corners i { position: absolute; width: 18px; height: 18px; border-color: rgba(var(--cy-rgb), 0.6); border-style: solid; border-width: 0; }
+.corners i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.corners i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-idbox { flex: 1; min-width: 0; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.panel-tag {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.3em; color: var(--dim);
+  border: 1px solid rgba(var(--dim-rgb), 0.5);
+  padding: 3px 8px; margin-right: 12px;
+}
+#panelId {
+  font-family: var(--font-display);
+  font-size: 21px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--hi);
+  text-shadow: 0 0 12px rgba(var(--cy-rgb), 0.5);
+}
+.xbtn {
+  background: none;
+  border: 1px solid rgba(var(--cy-rgb), 0.3);
+  color: var(--ink2);
+  width: 32px; height: 32px;
+  cursor: pointer; font-size: 14px;
+  transition: 0.2s;
+}
+.xbtn:hover { color: var(--hi); border-color: var(--cy); background: rgba(var(--cy-rgb), 0.1); }
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.28em;
+  color: var(--dim); margin: 0;
+}
+.field-label::before { content: "//"; color: rgba(var(--cy-rgb), 0.6); margin-right: 8px; }
+
+/* 預覽框的高度可以用下面的把手拖曳（--pv-h，ui/preview-resize.ts），最少 100 px、至少留給索引約 240 px */
+.nosel {
+  height: clamp(100px, var(--pv-h, 172px), calc(100vh - 340px));
+  display: flex; flex-direction: column; justify-content: center;
+  border: 1px dashed rgba(var(--cy-rgb), 0.25);
+  padding: 26px 14px; text-align: center;
+  font-size: 13px; color: var(--dim); line-height: 1.9;
+}
+.nosel small { font-size: 11px; opacity: 0.8; }
+
+.pv-grip { flex: none; height: 12px; margin: 4px 0 -8px; cursor: ns-resize; position: relative; }
+.pv-grip::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 2px; margin-left: -18px; background: rgba(var(--cy-rgb), 0.3); transition: background 0.15s; }
+.pv-grip:hover::after, body.pv-resizing .pv-grip::after { background: var(--cy); }
+body.pv-resizing { cursor: ns-resize; user-select: none; }
+.index-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(var(--cy-rgb), 0.15);
+}
+.sort-btns { display: flex; }
+.sort-btns button {
+  cursor: pointer; padding: 3px 8px; margin-left: -1px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+  color: #8fb9c6; background: transparent; border: 1px solid rgba(var(--cy-rgb), 0.25); white-space: nowrap;
+}
+.sort-btns button:hover { color: var(--hi); }
+.sort-btns button.on { color: var(--hi); background: rgba(var(--cy-rgb), 0.16); border-color: var(--cy); position: relative; z-index: 1; }
+#index { flex: 1; min-height: 0; overflow: auto; margin-top: 6px; padding-right: 4px; }
+
+.expand-btn {
+  position: fixed; right: 0; top: 50%; z-index: 6;
+  transform: translateY(-50%);
+  display: none;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+}
+body:not(.panel-open) .expand-btn { display: block; }

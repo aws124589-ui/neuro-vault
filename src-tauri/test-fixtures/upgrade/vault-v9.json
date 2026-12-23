@@ -1,0 +1,374 @@
+{
+  "active_tab": "accaf680-b9f0-4006-87cf-90927bade84d",
+  "attachments": [
+    {
+      "created_at": 1791507821894,
+      "id": "8e2335e5-0845-43f8-825d-e06268a261fe",
+      "label": "食譜",
+      "loc_anchor": null,
+      "loc_end": 5.0,
+      "loc_kind": "page",
+      "loc_start": 3.0,
+      "node_id": "af1dc0d0-65f5-4414-b3a4-c3542d825d19",
+      "position": 0,
+      "source_id": "aae415ea-1119-4b7d-9e73-352d9b2848d6",
+      "updated_at": 1791507821894
+    }
+  ],
+  "chat_messages": [
+    {
+      "ai_model": null,
+      "chat_id": "65b9206b-a5c2-4aaf-8289-6b2cd80c2c46",
+      "content": "蛋糕要烤多久？",
+      "created_at": 1791507821897,
+      "files": [],
+      "id": "83f1173d-3058-444b-a4e9-2b90978c418c",
+      "role": "user",
+      "seq": 1,
+      "updated_at": 1791507821897
+    },
+    {
+      "ai_model": "qwen3:27b",
+      "chat_id": "65b9206b-a5c2-4aaf-8289-6b2cd80c2c46",
+      "content": "大約 30 分鐘。",
+      "created_at": 1791507821898,
+      "files": [],
+      "id": "094288c8-62ff-4a2b-8058-98219dcd3d30",
+      "role": "assistant",
+      "seq": 2,
+      "updated_at": 1791507821898
+    }
+  ],
+  "chats": [
+    {
+      "created_at": 1791507821896,
+      "id": "65b9206b-a5c2-4aaf-8289-6b2cd80c2c46",
+      "origin": "local",
+      "origin_id": null,
+      "origin_url": null,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "烘焙討論",
+      "updated_at": 1791507821898
+    }
+  ],
+  "citations": [
+    {
+      "ai_model": "qwen3:27b",
+      "confidence": 0.9,
+      "created_at": 1,
+      "created_by": "ai",
+      "id": "40df96c9-7411-455f-a847-470b8c03c733",
+      "loc_anchor": null,
+      "loc_end": null,
+      "loc_kind": "page",
+      "loc_start": 7.0,
+      "quote": "預熱到 180 度",
+      "source_id": "aae415ea-1119-4b7d-9e73-352d9b2848d6",
+      "target_id": "f46d6025-814f-4fb1-a9d3-407355845b29",
+      "target_kind": "node",
+      "updated_at": 1
+    }
+  ],
+  "crypto": {
+    "kdf": "argon2id",
+    "kdf_params": {
+      "m_kib": 65536,
+      "p": 1,
+      "t": 3
+    },
+    "level": "basic",
+    "salt": "a5tKYrOdOS1XtMB70ae94w==",
+    "wrap_nonce": "ZwWlzOYV+MQ4ZjZQ",
+    "wrapped_dek": "wFZUdvIbhZLT2yIXy3Rl6H6Od95vxBXsDCorkT11eUakJgisIICsTHpBC9HaMlDH"
+  },
+  "format": "neurovault",
+  "kb_entries": [
+    {
+      "body": "低筋麵粉、雞蛋、砂糖",
+      "created_at": 1791507821898,
+      "id": "37824ed2-3093-433b-a50a-f6ccf697916d",
+      "source_kind": "node",
+      "source_label": "N-01",
+      "source_node_id": "cf326e81-c8a2-4beb-bf32-fb427929fe04",
+      "source_tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "source_uri": null,
+      "title": "蛋糕",
+      "updated_at": 1791507821898
+    }
+  ],
+  "nodes": [
+    {
+      "ai_model": null,
+      "body": "低筋麵粉、雞蛋、砂糖\n第二行",
+      "color": "#ffc14d",
+      "confidence": null,
+      "created_at": 1791507821889,
+      "created_by": "human",
+      "id": "cf326e81-c8a2-4beb-bf32-fb427929fe04",
+      "pinned": true,
+      "seq": 1,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "蛋糕",
+      "type": "note",
+      "updated_at": 1791507821894,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "ai_model": null,
+      "body": "",
+      "color": null,
+      "confidence": null,
+      "created_at": 1791507821890,
+      "created_by": "human",
+      "id": "af1dc0d0-65f5-4414-b3a4-c3542d825d19",
+      "pinned": false,
+      "seq": 1,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "食譜.pdf",
+      "type": "file",
+      "updated_at": 1791507821890,
+      "x": -150.0,
+      "y": 0.0
+    },
+    {
+      "ai_model": null,
+      "body": "fn main() {}",
+      "color": null,
+      "confidence": null,
+      "created_at": 1791507821891,
+      "created_by": "human",
+      "id": "736e70d1-2866-40ff-96c2-5a26b5c000ba",
+      "pinned": false,
+      "seq": 1,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "計時器",
+      "type": "code",
+      "updated_at": 1791507821891,
+      "x": 0.0,
+      "y": 150.0
+    },
+    {
+      "ai_model": "qwen3:27b",
+      "body": "180 度",
+      "color": null,
+      "confidence": 0.82,
+      "created_at": 1791507821890,
+      "created_by": "ai",
+      "id": "f46d6025-814f-4fb1-a9d3-407355845b29",
+      "pinned": false,
+      "seq": 2,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "烤箱溫度",
+      "type": "note",
+      "updated_at": 1791507821890,
+      "x": 150.0,
+      "y": 20.0
+    },
+    {
+      "ai_model": null,
+      "body": "",
+      "color": null,
+      "confidence": null,
+      "created_at": 1791507821892,
+      "created_by": "human",
+      "id": "cb94f9b2-53b2-498e-8af0-6cf9dc27c9df",
+      "pinned": false,
+      "seq": 3,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "食譜總覽",
+      "type": "document",
+      "updated_at": 1791507821892,
+      "x": 0.0,
+      "y": -150.0
+    }
+  ],
+  "relations": [
+    {
+      "ai_model": null,
+      "confidence": null,
+      "created_at": 1791507821892,
+      "created_by": "human",
+      "from_id": "cf326e81-c8a2-4beb-bf32-fb427929fe04",
+      "id": "982e6b90-5b06-4270-b849-dbd95743f535",
+      "note": "",
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "to_id": "f46d6025-814f-4fb1-a9d3-407355845b29",
+      "type": "related",
+      "updated_at": 1791507821892
+    },
+    {
+      "ai_model": null,
+      "confidence": null,
+      "created_at": 1791507821893,
+      "created_by": "human",
+      "from_id": "cb94f9b2-53b2-498e-8af0-6cf9dc27c9df",
+      "id": "b6d3a5a5-e055-46f5-b305-59f2897fe9f5",
+      "note": "",
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "to_id": "cf326e81-c8a2-4beb-bf32-fb427929fe04",
+      "type": "next",
+      "updated_at": 1791507821893
+    },
+    {
+      "ai_model": null,
+      "confidence": null,
+      "created_at": 1791507821893,
+      "created_by": "human",
+      "from_id": "736e70d1-2866-40ff-96c2-5a26b5c000ba",
+      "id": "cae2ae91-9cdd-488c-9f39-5c64f1f7399d",
+      "note": "",
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "to_id": "cf326e81-c8a2-4beb-bf32-fb427929fe04",
+      "type": "related",
+      "updated_at": 1791507821893
+    }
+  ],
+  "scope": "full",
+  "sources": [
+    {
+      "created_at": 1791507821894,
+      "id": "aae415ea-1119-4b7d-9e73-352d9b2848d6",
+      "kind": "file",
+      "mime": null,
+      "page_count": null,
+      "sha256": null,
+      "size": null,
+      "storage": "external",
+      "stored_name": null,
+      "tab_id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "title": "食譜.pdf",
+      "updated_at": 1791507821894,
+      "uri": "C:\\測試\\食譜.pdf"
+    }
+  ],
+  "tab_secrets": [
+    {
+      "aad": "48beac63-bad2-4eef-8708-795f6a67afbf:v4",
+      "ciphertext": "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",
+      "nonce": "Ydea2N7wmqdgmL8k",
+      "tab_id": "48beac63-bad2-4eef-8708-795f6a67afbf",
+      "updated_at": 1791507821994
+    }
+  ],
+  "tabs": [
+    {
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "camera": {
+        "x": 120.0,
+        "y": -40.0,
+        "z": 1.25
+      },
+      "created_at": 1791507821886,
+      "file_storage": "link",
+      "id": "accaf680-b9f0-4006-87cf-90927bade84d",
+      "locked": false,
+      "name": "我的筆記",
+      "position": 0,
+      "updated_at": 1791507821886,
+      "zones": [
+        {
+          "bx": 1,
+          "by": -1,
+          "color": "#ff5c8a"
+        },
+        {
+          "bx": 0,
+          "by": 0,
+          "color": "#00e5ff"
+        }
+      ]
+    },
+    {
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "camera": null,
+      "created_at": 1791507821899,
+      "file_storage": "link",
+      "id": "48beac63-bad2-4eef-8708-795f6a67afbf",
+      "locked": true,
+      "name": "機密分頁",
+      "position": 1,
+      "updated_at": 1791507821899,
+      "zones": []
+    }
+  ],
+  "types": [
+    {
+      "applies_to": "node",
+      "builtin": true,
+      "color": null,
+      "created_at": 0,
+      "directed": false,
+      "key": "chat",
+      "name": "對話",
+      "updated_at": 0
+    },
+    {
+      "applies_to": "node",
+      "builtin": true,
+      "color": null,
+      "created_at": 0,
+      "directed": false,
+      "key": "code",
+      "name": "程式碼",
+      "updated_at": 0
+    },
+    {
+      "applies_to": "node",
+      "builtin": true,
+      "color": null,
+      "created_at": 1791507821878,
+      "directed": false,
+      "key": "document",
+      "name": "文件總覽",
+      "updated_at": 1791507821878
+    },
+    {
+      "applies_to": "node",
+      "builtin": true,
+      "color": null,
+      "created_at": 0,
+      "directed": false,
+      "key": "file",
+      "name": "文件",
+      "updated_at": 0
+    },
+    {
+      "applies_to": "relation",
+      "builtin": true,
+      "color": null,
+      "created_at": 0,
+      "directed": true,
+      "key": "next",
+      "name": "接著談到",
+      "updated_at": 0
+    },
+    {
+      "applies_to": "node",
+      "builtin": true,
+      "color": null,
+      "created_at": 1791507821878,
+      "directed": false,
+      "key": "note",
+      "name": "筆記",
+      "updated_at": 1791507821878
+    },
+    {
+      "applies_to": "relation",
+      "builtin": true,
+      "color": null,
+      "created_at": 1791507821878,
+      "directed": false,
+      "key": "related",
+      "name": "相關",
+      "updated_at": 1791507821878
+    }
+  ],
+  "version": 4
+}

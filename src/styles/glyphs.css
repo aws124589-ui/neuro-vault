@@ -1,0 +1,17 @@
+/* 自己畫的線條圖示（ui/glyphs.ts）：用文字色畫，跟著主題走；有意義的顏色用主題變數 */
+.gi {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gi .f { fill: currentColor; stroke: none; }
+.gi-am { color: var(--am); }
+.gi-rd { color: var(--rd); }
+.gi-vi { color: var(--vi); }

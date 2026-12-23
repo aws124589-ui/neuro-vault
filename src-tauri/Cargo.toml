@@ -1,0 +1,63 @@
+[package]
+name = "neurovault"
+version = "0.9.254"
+description = "NEURO//VAULT, a local-first personal knowledge graph"
+authors = ["aws124589"]
+edition = "2021"
+license = "MIT"
+# 不發布到 crates.io（cargo-deny 也因此不檢查本程式自己的授權）
+publish = false
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "neurovault_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+argon2 = "0.5"
+aes-gcm = "0.10"
+base64 = "0.22"
+zeroize = "1"
+reqwest = { version = "0.12", features = ["json"] }
+keyring = { version = "3", features = ["windows-native"] }
+tokio = { version = "1", features = ["time", "macros", "rt-multi-thread", "process"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+
+# 啟動前確認有 WebView2、啟動失敗時跳訊息框（src/startup.rs）；版本和 Tauri 用的相同，不會多編一份
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"] }
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# 除錯版也做基本最佳化：鎖定分頁的加解密與序列化是泛型程式碼，會編進本程式，
+# 不最佳化時大分頁的解鎖、上鎖要等十幾秒（opt-level 0 比正式版慢約 25 倍）
+[profile.dev]
+opt-level = 1
+
+# 金鑰推導在除錯版也要最佳化，否則開發時每次輸入密碼都要等很久
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
