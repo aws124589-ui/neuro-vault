@@ -61,7 +61,7 @@ I just wanted a place to see what's on my mind, whenever I want, so I don't have
 
 It started as a single HTML file. Then I kept adding things, especially around AI. How you use the AI is up to you: run a model locally, connect an API, or leave it off.
 
-About three weeks of spare time and 254 commits later, it's a desktop app with encryption, a PDF viewer, an AI assistant and drifting nodes that contribute nothing to productivity but look great doing it.
+About three weeks of spare time and 253 commits later (they live in a private repo; this one starts fresh), it's a desktop app with encryption, a PDF viewer, an AI assistant and drifting nodes that contribute nothing to productivity but look great doing it.
 
 I built it with [Claude Code](https://claude.com/claude-code). I had the ideas and the opinions; Claude did most of the typing.
 
@@ -69,7 +69,7 @@ I built it with [Claude Code](https://claude.com/claude-code). I had the ideas a
 
 - **Do I need a glowing knowledge graph?** No. A text file works fine. It just doesn't glow.
 - **Why is it full of cake?** Every demo needs sample data, and cake beats quarterly reports.
-- **What does 0.9.254 mean?** `0` means not officially finished, `9` means nearly, and `254` is the number of commits. No deeper meaning was found.
+- **What does 0.9.254 mean?** `0` means not officially finished, `9` means nearly, and `254` counts the changes so far, including the ones in the private repo. No deeper meaning was found.
 - **Is there a roadmap?** There's a mood.
 - **Will you maintain it?** Maybe. This is a hobby, so issues may go unanswered. Ideas and discussion are welcome, and so are forks.
 
